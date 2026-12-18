@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "OpenCode Go 额度",
+    "description": "在会话面板中添加 OpenCode Go 分栏：5 小时、本周、本月的已用额度进度条与重置时间。"
+  }
+}

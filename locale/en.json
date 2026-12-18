@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "OpenCode Go usage",
+    "description": "Adds an OpenCode Go section to the Session panel with 5-hour, weekly and monthly used-quota bars and reset times."
+  }
+}
