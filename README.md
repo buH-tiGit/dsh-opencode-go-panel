@@ -4,6 +4,8 @@ DeepSeek Harness（DSH）会话面板的 **OpenCode Go** 额度分栏：在聊�
 
 ![会话面板中的 OpenCode Go 分栏](docs/screenshot.png)
 
+仓库：<https://github.com/buH-tiGit/dsh-opencode-go-panel>
+
 ## 功能
 
 - 三条进度条，按**已用百分比**填充：`5 小时`（rolling）、`每周`（weekly）、`每月`（monthly）。
@@ -21,7 +23,7 @@ DeepSeek Harness（DSH）会话面板的 **OpenCode Go** 额度分栏：在聊�
 
 ## 安装
 
-从本仓库的安装包（`dsh-opencode-go-panel-0.1.0.tgz`，也可以在 GitHub Release 下载）安装：
+从本仓库的安装包（`dsh-opencode-go-panel-0.1.0.tgz`，也可以在 [Releases](https://github.com/buH-tiGit/dsh-opencode-go-panel/releases) 下载）安装：
 
 ```sh
 dsh plugin --profile <你的 profile> add /绝对路径/dsh-opencode-go-panel-0.1.0.tgz
