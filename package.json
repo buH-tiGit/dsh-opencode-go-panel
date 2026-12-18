@@ -1,10 +1,13 @@
 {
   "name": "dsh-opencode-go-panel",
-  "version": "0.1.0",
-  "description": "DeepSeek Harness 会话面板的 OpenCode Go 额度分栏：5 小时 / 本周 / 本月三条已用进度条与重置时间。",
+  "version": "0.1.1",
+  "description": "DeepSeek Harness 会话面板的 OpenCode Go 额度分栏：5 小时 / 每周 / 每月三条已用进度条与重置时间。",
   "type": "module",
   "license": "MIT",
   "author": "C4H8 (https://github.com/buH-tiGit)",
+  "contributors": [
+    "lead (AI coding agent, DeepSeek V4.1 Flash 1214)"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/buH-tiGit/dsh-opencode-go-panel.git"
