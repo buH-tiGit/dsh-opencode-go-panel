@@ -1,12 +1,12 @@
 # dsh-opencode-go-panel
 
-DeepSeek Harness（DSH）会话面板的 **OpenCode Go** 额度分栏：在聊天右侧的会话面板里、「上下文」分栏下方，显示 **5 小时 / 本周 / 本月** 三条已用额度进度条与重置时间。
+DeepSeek Harness（DSH）会话面板的 **OpenCode Go** 额度分栏：在聊天右侧的会话面板里、「上下文」分栏下方，显示 **5 小时 / 每周 / 每月** 三条已用额度进度条与重置时间。
 
 ![会话面板中的 OpenCode Go 分栏](docs/screenshot.png)
 
 ## 功能
 
-- 三条进度条，按**已用百分比**填充：`5 小时`（rolling）、`本周`（weekly）、`本月`（monthly）。
+- 三条进度条，按**已用百分比**填充：`5 小时`（rolling）、`每周`（weekly）、`每月`（monthly）。
 - 每条给出重置的本地时间与相对倒计时，例如 `重置于 12-18 02:53 · 还有 3 小时 12 分`。
 - 每 60 秒自动刷新；右下角有「刷新」按钮（绕过缓存马上取新值），并显示「更新于 HH:mm」。
 - 缺失凭据、凭据无效、限流、网络失败、响应异常都有可读的提示和重试入口；上游只回部分窗口时只显示已有窗口。
@@ -44,7 +44,7 @@ Authorization: Bearer <OPENCODE_GO_API_KEY>
 
 浏览器只向同源的 `/opencode-go-usage/api/usage` 取一份精简后的快照（`percent`、`status`、`resetsAt`、`fetchedAt`），该路由由 DSH 的 `webServer` 默认准入（`auth: "required"`）保护。Host 侧成功结果缓存 60 秒、并发合并、失败不缓存；`?force=1` 跳过缓存。
 
-数据是账号级的：同一账号的所有会话看到同一份 OpenCode Go 用量。
+数据是账号级的：同一账号的所有会话看到同一份 OpenCode Go 用量。官方接口的周额度在周一 00:00 UTC 重置、月额度在订阅周期日重置，因此界面标签写「每周 / 每月」而不是自然周/自然月。
 
 ## 可选配置
 

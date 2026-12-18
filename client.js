@@ -14,19 +14,23 @@ window.__ModuleLoader__.load({
     const ZH = {
       title: 'OpenCode Go',
       loading: '正在读取额度…',
+      loadFailed: '读取失败',
       updated: '更新于 {time}',
       refresh: '刷新',
       refreshing: '刷新中…',
       'window.rolling': '5 小时',
-      'window.weekly': '本周',
-      'window.monthly': '本月',
+      'window.weekly': '每周',
+      'window.monthly': '每月',
       used: '已用 {percent}',
       usedAria: 'OpenCode Go {label}已用百分比',
       resetLine: '重置于 {time} · 还有 {duration}',
+      resetNow: '重置于 {time} · 已到重置时间',
+      resetUnknown: '重置时间未知',
       'duration.days': '{days} 天 {hours} 小时',
+      'duration.daysOnly': '{days} 天',
       'duration.hours': '{hours} 小时 {minutes} 分',
+      'duration.hoursOnly': '{hours} 小时',
       'duration.minutes': '{minutes} 分钟',
-      'duration.soon': '即将重置',
       partial: '部分窗口暂缺',
       stale: '数据可能已过期',
       retry: '重试',
@@ -43,19 +47,23 @@ window.__ModuleLoader__.load({
     const EN = {
       title: 'OpenCode Go',
       loading: 'Loading usage…',
+      loadFailed: 'Could not load usage',
       updated: 'Updated {time}',
       refresh: 'Refresh',
       refreshing: 'Refreshing…',
       'window.rolling': '5 hours',
-      'window.weekly': 'This week',
-      'window.monthly': 'This month',
+      'window.weekly': 'Weekly',
+      'window.monthly': 'Monthly',
       used: '{percent} used',
       usedAria: 'OpenCode Go {label} used percent',
       resetLine: 'Resets {time} · in {duration}',
+      resetNow: 'Resets {time} · reset time reached',
+      resetUnknown: 'Reset time unavailable',
       'duration.days': '{days}d {hours}h',
+      'duration.daysOnly': '{days}d',
       'duration.hours': '{hours}h {minutes}m',
+      'duration.hoursOnly': '{hours}h',
       'duration.minutes': '{minutes}m',
-      'duration.soon': 'resetting',
       partial: 'Some windows unavailable',
       stale: 'Data may be stale',
       retry: 'Retry',
@@ -72,27 +80,30 @@ window.__ModuleLoader__.load({
     // Mirrors the compact type scale and tokens of dsh-context's
     // `.lc-psec*` session-panel sections: 11-13px type, 3px track, no card.
     const CSS =
-      '.ogp{display:flex;flex-direction:column;gap:8px;min-width:0;padding:0 6px 2px;color:var(--dsw-alias-label-primary);container-type:inline-size}' +
-      '.ogp-head{display:flex;align-items:baseline;gap:8px;min-width:0;font-size:10px;line-height:16px;color:var(--dsw-alias-label-tertiary)}' +
+      '.ogp{display:flex;flex-direction:column;gap:5px;min-width:0;padding:0 6px 2px;color:var(--dsw-alias-label-primary);container-type:inline-size}' +
+      '.ogp-head{display:flex;align-items:baseline;gap:8px;min-width:0;font-size:11px;line-height:17px;color:var(--dsw-alias-label-secondary)}' +
       '.ogp-updated{min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}' +
-      '.ogp-refresh{appearance:none;flex:none;border:0;border-radius:4px;background:0 0;padding:1px 3px;margin:-1px -2px -1px auto;color:var(--dsw-alias-label-secondary);font:inherit;line-height:16px;cursor:pointer;transition:background-color var(--ds-transition-duration,.2s) var(--ds-ease-in-out,ease-in-out),color var(--ds-transition-duration,.2s) var(--ds-ease-in-out,ease-in-out)}' +
-      '.ogp-refresh:hover:not(:disabled){background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}' +
-      '.ogp-refresh:disabled{cursor:default;opacity:.65}' +
+      '.ogp-refresh{appearance:none;flex:none;display:inline-flex;align-items:center;gap:3px;border:0;border-radius:5px;background:0 0;min-height:24px;padding:0 5px;margin:-4px -5px -4px auto;color:var(--dsw-alias-label-secondary);font:inherit;line-height:16px;cursor:pointer;transition:background-color var(--ds-transition-duration,.2s) var(--ds-ease-in-out,ease-in-out),color var(--ds-transition-duration,.2s) var(--ds-ease-in-out,ease-in-out)}' +
+      '.ogp-refresh:hover:not([aria-disabled="true"]){background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}' +
+      '.ogp-refresh[aria-disabled="true"]{cursor:default;opacity:.65}' +
       '.ogp-refresh:focus-visible,.ogp-retry:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:1px}' +
+      '.ogp-icon{width:12px;height:12px;flex:none}' +
+      '.ogp-spin{animation:ogp-spin 1s linear infinite}' +
+      '@keyframes ogp-spin{to{transform:rotate(360deg)}}' +
       '.ogp-window{display:flex;flex-direction:column;gap:4px;min-width:0}' +
       '.ogp-line{display:flex;align-items:baseline;gap:8px;min-width:0;font-size:12px;line-height:17px}' +
       '.ogp-label{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--dsw-alias-label-secondary)}' +
-      '.ogp-pct{flex:none;font-size:11px;line-height:17px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--dsw-alias-label-primary)}' +
+      '.ogp-pct{flex:none;font-size:12px;line-height:17px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--dsw-alias-label-primary)}' +
       '.ogp-track{display:block;height:3px;border-radius:2px;overflow:hidden;background:color-mix(in srgb,var(--dsw-alias-label-secondary) 10%,transparent)}' +
       '.ogp-fill{display:block;height:100%;border-radius:inherit;transition:width var(--ds-transition-duration,.2s) var(--ds-ease-in-out,ease-in-out)}' +
-      '.ogp-reset{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;line-height:15px;color:var(--dsw-alias-label-tertiary);font-variant-numeric:tabular-nums}' +
-      '.ogp-msg{font-size:10px;line-height:15px;color:var(--dsw-alias-label-tertiary)}' +
-      '.ogp-error{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;font-size:10.5px;line-height:15px;color:var(--dsw-alias-label-secondary)}' +
-      '.ogp-stale{color:var(--dsw-alias-label-tertiary)}' +
-      '.ogp-retry{appearance:none;border:0;border-radius:3px;background:0 0;padding:0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}' +
-      '.ogp-retry:hover:not(:disabled){color:var(--dsw-alias-label-primary)}' +
-      '.ogp-retry:disabled{opacity:.65;cursor:default}' +
-      '@media (prefers-reduced-motion:reduce){.ogp-fill,.ogp-refresh{transition:none}}';
+      '.ogp-reset{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;line-height:16px;color:var(--dsw-alias-label-secondary);font-variant-numeric:tabular-nums}' +
+      '.ogp-msg{font-size:11px;line-height:16px;color:var(--dsw-alias-label-secondary)}' +
+      '.ogp-error{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;font-size:11px;line-height:16px;color:var(--dsw-alias-label-secondary)}' +
+      '.ogp-stale{color:var(--dsw-alias-label-secondary)}' +
+      '.ogp-retry{appearance:none;display:inline-flex;align-items:center;border:0;border-radius:4px;background:0 0;min-height:24px;padding:0 5px;margin:-3px -5px;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}' +
+      '.ogp-retry:hover:not([aria-disabled="true"]){background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}' +
+      '.ogp-retry[aria-disabled="true"]{opacity:.65;cursor:default}' +
+      '@media (prefers-reduced-motion:reduce){.ogp-fill,.ogp-refresh{transition:none}.ogp-spin{animation:none}}';
 
     function pad2(n) {
       return String(n).padStart(2, '0');
@@ -124,13 +135,18 @@ window.__ModuleLoader__.load({
     }
 
     function formatDuration(ms, t) {
-      if (ms <= 0) return t('duration.soon');
       const totalMinutes = Math.max(1, Math.ceil(ms / 60_000));
       const days = Math.floor(totalMinutes / 1440);
       const hours = Math.floor((totalMinutes % 1440) / 60);
       const minutes = totalMinutes % 60;
-      if (days > 0) return t('duration.days', { days, hours });
-      if (hours > 0) return t('duration.hours', { hours, minutes });
+      if (days > 0) {
+        return hours > 0 ? t('duration.days', { days, hours }) : t('duration.daysOnly', { days });
+      }
+      if (hours > 0) {
+        return minutes > 0
+          ? t('duration.hours', { hours, minutes })
+          : t('duration.hoursOnly', { hours });
+      }
       return t('duration.minutes', { minutes });
     }
 
@@ -269,17 +285,42 @@ window.__ModuleLoader__.load({
           h(
             'span',
             { className: 'ogp-updated' },
-            snapshot ? t('updated', { time: fmtClock(snapshot.fetchedAt) }) : t('loading'),
+            snapshot
+              ? t('updated', { time: fmtClock(snapshot.fetchedAt) })
+              : state.loaded && state.error
+                ? t('loadFailed')
+                : t('loading'),
           ),
           h(
             'button',
             {
               type: 'button',
               className: 'ogp-refresh',
-              disabled: state.busy,
-              onClick: () => load(true),
+              'aria-disabled': state.busy || undefined,
+              onClick: () => {
+                if (!state.busy) load(true);
+              },
               'aria-label': t('refresh'),
             },
+            h(
+              'svg',
+              {
+                className: state.busy ? 'ogp-icon ogp-spin' : 'ogp-icon',
+                viewBox: '0 0 16 16',
+                width: 12,
+                height: 12,
+                'aria-hidden': true,
+                focusable: 'false',
+              },
+              h('path', {
+                d: 'M13.5 8a5.5 5.5 0 1 1-1.61-3.89M13.5 2.5v3.2h-3.2',
+                fill: 'none',
+                stroke: 'currentColor',
+                strokeWidth: 1.4,
+                strokeLinecap: 'round',
+                strokeLinejoin: 'round',
+              }),
+            ),
             state.busy ? t('refreshing') : t('refresh'),
           ),
         ),
@@ -304,12 +345,17 @@ window.__ModuleLoader__.load({
           if (typeof item.resetsAt === 'string') {
             const target = Date.parse(item.resetsAt);
             if (Number.isFinite(target)) {
-              resetLine = t('resetLine', {
-                time: fmtReset(item.resetsAt),
-                duration: formatDuration(target - nowMs, t),
-              });
+              const remaining = target - nowMs;
+              resetLine =
+                remaining > 0
+                  ? t('resetLine', {
+                      time: fmtReset(item.resetsAt),
+                      duration: formatDuration(remaining, t),
+                    })
+                  : t('resetNow', { time: fmtReset(item.resetsAt) });
             }
           }
+          if (resetLine === null) resetLine = t('resetUnknown');
 
           nodes.push(
             h(
@@ -358,16 +404,18 @@ window.__ModuleLoader__.load({
             { className: 'ogp-error', key: 'error', role: 'status' },
             snapshot ? h('span', { className: 'ogp-stale' }, t('stale') + ' · ') : null,
             h('span', null, errorText(t, state.error.code)),
-            h(
-              'button',
-              {
-                type: 'button',
-                className: 'ogp-retry',
-                disabled: state.busy,
-                onClick: () => load(true),
-              },
-              t('retry'),
-            ),
+              h(
+                'button',
+                {
+                  type: 'button',
+                  className: 'ogp-retry',
+                  'aria-disabled': state.busy || undefined,
+                  onClick: () => {
+                    if (!state.busy) load(true);
+                  },
+                },
+                t('retry'),
+              ),
           ),
         );
       }
