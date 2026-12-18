@@ -18,15 +18,16 @@ export const name = "opencode-go-panel";
 const ROUTE_PREFIX = "/opencode-go-usage/api";
 const ROUTE_PATH = `${ROUTE_PREFIX}/usage`;
 
-function sendJson(res, status, payload, headers = {}) {
-  const body = JSON.stringify(payload);
-  res.writeHead(status, {
-    "content-type": "application/json; charset=utf-8",
+function sendJson(res, status, payload, extraHeaders = {}) {
+  const encoded = JSON.stringify(payload);
+  const headers = {
     "cache-control": "no-store",
-    "content-length": Buffer.byteLength(body),
-    ...headers,
-  });
-  res.end(body);
+    "content-type": "application/json; charset=utf-8",
+    "content-length": String(Buffer.byteLength(encoded)),
+    ...extraHeaders,
+  };
+  res.writeHead(status, headers);
+  res.end(encoded);
 }
 
 export function apply(ctx, rawConfig = {}) {
